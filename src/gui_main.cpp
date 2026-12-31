@@ -94,14 +94,26 @@ std::wstring utf8_to_wide(const std::string& value) {
     if (value.empty()) {
         return {};
     }
-    const int size = MultiByteToWideChar(
+    int size = MultiByteToWideChar(
         CP_UTF8, MB_ERR_INVALID_CHARS, value.data(),
         static_cast<int>(value.size()), nullptr, 0);
+    UINT code_page = CP_UTF8;
+    DWORD flags = MB_ERR_INVALID_CHARS;
     if (size <= 0) {
-        return L"<invalid UTF-8 error message>";
+        // std::filesystem::path::string() and some runtime exceptions use the
+        // active Windows code page. Fall back to it so paths containing local
+        // characters do not hide the original error message.
+        code_page = CP_ACP;
+        flags = 0;
+        size = MultiByteToWideChar(
+            code_page, flags, value.data(), static_cast<int>(value.size()),
+            nullptr, 0);
+    }
+    if (size <= 0) {
+        return L"<unable to decode error message>";
     }
     std::wstring result(static_cast<std::size_t>(size), L'\0');
-    MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, value.data(),
+    MultiByteToWideChar(code_page, flags, value.data(),
                         static_cast<int>(value.size()), result.data(), size);
     return result;
 }

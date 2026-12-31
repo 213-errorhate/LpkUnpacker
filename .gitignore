@@ -1,0 +1,13 @@
+/.qt-sdk/
+/.qt-tools/
+/build-qt/
+/aqtinstall.log*
+/.vs/
+/bin/
+/bin_gui/
+/obj/
+/obj_gui/
+/build/
+/output*/
+*.vcxproj.user
+*.lpk

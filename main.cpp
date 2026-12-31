@@ -155,18 +155,15 @@ int native_main(int argc, wchar_t** argv) {
                 live2d_options.verbose = verbose;
                 count = lpk::standardize_live2d(
                     standardize_input, standardize_output, live2d_options);
-                std::wcout << L"Standardized " << count
-                           << L" Live2D model(s) to "
-                           << standardize_output.wstring() << L"\n";
             } else {
                 lpk::SpineStandardizeOptions spine_options;
                 spine_options.verbose = verbose;
                 count = lpk::standardize_spine(
                     standardize_input, standardize_output, spine_options);
-                std::wcout << L"Standardized " << count
-                           << L" Spine model(s) to "
-                           << standardize_output.wstring() << L"\n";
             }
+            std::cout << "Standardized " << count
+                      << (live2d_mode ? " Live2D" : " Spine")
+                      << " model(s) to " << standardize_output.u8string() << "\n";
             return 0;
         } catch (const std::exception& error) {
             std::cerr << "error: " << error.what() << "\n";

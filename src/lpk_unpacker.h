@@ -11,8 +11,11 @@ struct UnpackOptions {
     bool allow_manual_fileid = true;
 };
 
+enum class SpineExport { CompositeAndCharacter, Composite, Separate };
+
 struct SpineStandardizeOptions {
     bool verbose = false;
+    SpineExport layout = SpineExport::CompositeAndCharacter;
 };
 
 struct Live2DStandardizeOptions {
